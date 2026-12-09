@@ -184,9 +184,37 @@
     "Pabellón JM Martín Urbano (Los Guindos)",
     "CEIP Ramón del Valle Inclán (Málaga)"
   ];
-  var CREST_COLOR = {
+  var TEAM_CRESTS = {
+    "Unicaja": "assets/equipos/escudo-unicaja.png",
+    "Mataró": "assets/palmares/ue-mataro.png",
+    "Fundación Granada": "assets/palmares/fundacion-cb-granada.png",
+    "Valencia Basket": "assets/palmares/valencia-basket.png",
+    "El Palo": "assets/equipos/org-cb-el-palo.png",
+    "Estudiantes": "assets/palmares/estudiantes.png",
     "Joventut": "assets/palmares/joventut.png",
-    "Fundación Granada": "assets/palmares/fundacion-cb-granada.png"
+    "IFB Joventut": "assets/equipos/escudo-ifb-joventut.png",
+    "Luther King": "assets/equipos/escudo-luther-king.png",
+    "Alcobendas": "assets/palmares/cb-alcobendas.png",
+    "Sant Feliu": "assets/palmares/santfeliuenc.png",
+    "Benalmádena": "assets/equipos/org-cb-benalmadena.png",
+    "Real Madrid": "assets/palmares/real-madrid.png",
+    "Cordobasket": "assets/equipos/escudo-cordobasket.png",
+    "Dos Hermanas": "assets/equipos/escudo-dos-hermanas.png",
+    "La Salle": "assets/equipos/escudo-la-salle.png",
+    "Vircell": "assets/equipos/escudo-vircell.png",
+    "FC Barcelona": "assets/palmares/fc-barcelona.png"
+  };
+  var TEAM_INITIALS = {
+    "CB 7 Palmas": "7P",
+    "Puerto Real": "PR",
+    "Virgen del Carmen": "VC",
+    "Ciudad de Córdoba": "CC",
+    "Gran Canaria": "GC",
+    "Fenerbache": "F",
+    "Zalguiris": "Z",
+    "EBG": "EBG",
+    "Candelaria": "C",
+    "Olivar": "O"
   };
   var FASE_LABEL = {
     grupos: "Grupos",
@@ -243,8 +271,7 @@
         var teams = (grupos[cat] && grupos[cat][grupo]) || [];
         teams.forEach(function (name) {
           var item = document.createElement("li");
-          var crest = teamCrest(name);
-          if (crest) item.appendChild(crest);
+          item.appendChild(teamBadge(name));
           item.appendChild(document.createTextNode(name));
           list.appendChild(item);
         });
@@ -321,16 +348,40 @@
     board.className = "cal-board";
     root.replaceChildren(groupsBoard, controls, board);
 
-    function teamCrest(name) {
-      var src = CREST_COLOR[name];
-      if (!src) return null;
-      var img = document.createElement("img");
-      img.className = "mini-crest crest-color";
-      img.src = src;
-      img.alt = "";
-      img.width = 18;
-      img.height = 18;
-      return img;
+    function teamInitials(name) {
+      if (TEAM_INITIALS[name]) return TEAM_INITIALS[name];
+      var words = String(name || "Equipo").split(/\s+/).filter(function (word) {
+        return ["de", "la", "el", "los", "las"].indexOf(word.toLowerCase()) === -1;
+      });
+      if (words.length === 1) return words[0].charAt(0).toUpperCase();
+      return words.slice(0, 2).map(function (word) {
+        return word.charAt(0).toUpperCase();
+      }).join("");
+    }
+
+    function teamBadge(name) {
+      var src = TEAM_CRESTS[name];
+      if (src) {
+        var img = document.createElement("img");
+        img.className = "mini-crest crest-color";
+        img.src = src;
+        img.alt = "";
+        img.width = 22;
+        img.height = 22;
+        img.addEventListener("error", function () {
+          img.replaceWith(initialsBadge(name));
+        });
+        return img;
+      }
+      return initialsBadge(name);
+    }
+
+    function initialsBadge(name) {
+      var badge = document.createElement("span");
+      badge.className = "initials-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = teamInitials(name);
+      return badge;
     }
 
     function passes(match) {
@@ -342,8 +393,7 @@
     function side(name) {
       var node = document.createElement("span");
       node.className = "match-side";
-      var crest = teamCrest(name);
-      if (crest) node.appendChild(crest);
+      node.appendChild(teamBadge(name));
       node.appendChild(document.createTextNode(name || "Equipo"));
       return node;
     }
@@ -352,12 +402,11 @@
       var card = document.createElement("article");
       var fase = match.fase || "grupos";
       card.className = "match-card fase-" + (fase === "clasificación" ? "clasificacion" : fase) + (hasResult(match) ? " is-final" : "");
+      var time = document.createElement("p");
+      time.className = "match-time";
+      time.textContent = match.hora || "";
       var meta = document.createElement("p");
       meta.className = "match-meta";
-      var sede = document.createElement("span");
-      sede.className = "sede-name";
-      sede.textContent = match.sede + " · ";
-      meta.appendChild(sede);
       var bits = [categoriaLabel(match.categoria)];
       if (fase === "grupos" && match.grupo) bits.push("Grupo " + match.grupo);
       else if (FASE_LABEL[fase]) bits.push(FASE_LABEL[fase]);
@@ -381,6 +430,7 @@
       } else {
         score.textContent = "Pendiente";
       }
+      card.appendChild(time);
       card.appendChild(meta);
       card.appendChild(teams);
       card.appendChild(score);
@@ -393,73 +443,40 @@
         button.setAttribute("aria-selected", on ? "true" : "false");
       });
       board.replaceChildren();
-      var dayMatches = matches.filter(function (match) { return match.dia === state.dia; });
+      var dayMatches = matches.filter(function (match) {
+        return match.dia === state.dia && passes(match);
+      });
+      if (!dayMatches.length) {
+        var none = document.createElement("p");
+        none.className = "cal-empty";
+        none.textContent = "No hay partidos con ese filtro.";
+        board.appendChild(none);
+        return;
+      }
       var venues = VENUE_ORDER.filter(function (sede) {
         return dayMatches.some(function (match) { return match.sede === sede; });
       });
-      board.style.setProperty("--cal-venues", String(venues.length || 1));
-      var hours = [];
       dayMatches.forEach(function (match) {
-        if (hours.indexOf(match.hora) === -1) hours.push(match.hora);
+        if (venues.indexOf(match.sede) === -1) venues.push(match.sede);
       });
-      hours.sort();
-      if (!hours.length) {
-        var empty = document.createElement("p");
-        empty.textContent = "Texto pendiente";
-        board.appendChild(empty);
-        return;
-      }
-
-      var head = document.createElement("div");
-      head.className = "venue-head";
-      var clock = document.createElement("div");
-      clock.textContent = "Hora";
-      head.appendChild(clock);
       venues.forEach(function (sede) {
-        var cell = document.createElement("div");
-        cell.textContent = sede;
-        head.appendChild(cell);
+        var section = document.createElement("section");
+        section.className = "venue-section";
+        var title = document.createElement("h2");
+        title.className = "venue-title";
+        title.textContent = sede;
+        section.appendChild(title);
+        var grid = document.createElement("div");
+        grid.className = "venue-grid";
+        dayMatches.filter(function (match) { return match.sede === sede; })
+          .sort(function (a, b) {
+            return String(a.hora).localeCompare(String(b.hora), "es") ||
+              String(a.pista).localeCompare(String(b.pista), "es");
+          })
+          .forEach(function (match) { grid.appendChild(matchCard(match)); });
+        section.appendChild(grid);
+        board.appendChild(section);
       });
-      board.appendChild(head);
-
-      var shown = 0;
-      hours.forEach(function (hora) {
-        var rowMatches = dayMatches.filter(function (match) { return match.hora === hora; });
-        var visible = rowMatches.filter(passes);
-        if (!visible.length) return;
-        shown += 1;
-        var row = document.createElement("section");
-        row.className = "time-block";
-        var time = document.createElement("h2");
-        time.className = "slot-time";
-        time.textContent = hora;
-        row.appendChild(time);
-        venues.forEach(function (sede) {
-          var slot = document.createElement("div");
-          slot.className = "venue-slot";
-          var found = rowMatches.filter(function (item) {
-            return item.sede === sede && passes(item);
-          }).sort(function (a, b) {
-            return String(a.pista).localeCompare(String(b.pista), "es");
-          });
-          if (found.length) {
-            found.forEach(function (match) { slot.appendChild(matchCard(match)); });
-          } else {
-            var blank = document.createElement("div");
-            blank.className = "match-empty";
-            blank.setAttribute("aria-hidden", "true");
-            slot.appendChild(blank);
-          }
-          row.appendChild(slot);
-        });
-        board.appendChild(row);
-      });
-      if (!shown) {
-        head.remove();
-        var none = document.createElement("p");
-        none.textContent = "No hay partidos con ese filtro.";
-        board.appendChild(none);
-      }
     }
 
     draw();
