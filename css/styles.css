@@ -286,7 +286,7 @@ p {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(16, 0, 90, 0.82), rgba(11, 0, 68, 0.9)),
-    url("../assets/fondo-inicio.jpg") center / cover no-repeat;
+    url("../assets/fondo-inicio.svg") center / cover no-repeat;
 }
 
 .hero .wrap {
