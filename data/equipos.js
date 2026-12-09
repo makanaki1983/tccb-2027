@@ -44,6 +44,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-ka-zalgiris-masculino.svg",
       escudo: "assets/equipos/escudo-ka-zalgiris-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "CB El Palo",
+      foto: "assets/equipos/foto-cb-el-palo-masculino.svg",
+      escudo: "assets/equipos/org-cb-el-palo.png",
+      jugadores: []
     }
   ],
   femenina: [
