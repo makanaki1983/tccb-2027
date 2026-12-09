@@ -14,6 +14,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-cb-benalmadena-masculino.svg",
       escudo: "assets/equipos/escudo-cb-benalmadena-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "Niners Chemnitz",
+      foto: "assets/equipos/foto-niners-chemnitz-masculino.svg",
+      escudo: "assets/equipos/escudo-niners-chemnitz-masculino.svg",
+      jugadores: []
     }
   ],
   femenina: [
