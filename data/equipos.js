@@ -50,6 +50,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-cb-el-palo-masculino.svg",
       escudo: "assets/equipos/org-cb-el-palo.png",
       jugadores: []
+    },
+    {
+      nombre: "EBG Málaga ‘14",
+      foto: "assets/equipos/foto-ebg-malaga-masculino.svg",
+      escudo: "assets/equipos/escudo-ebg-malaga-masculino.svg",
+      jugadores: []
     }
   ],
   femenina: [
