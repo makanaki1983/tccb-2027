@@ -1,0 +1,77 @@
+/* Equipos del TCCB 2027.
+   masculina y femenina son listas. Cada equipo:
+     nombre   texto visible, tal como debe mostrarse
+     foto     ruta de la foto de equipo, o null
+     escudo   ruta del escudo, o null
+     jugadores  lista de { dorsal, nombre }. Si está vacía, no se muestra plantilla.
+
+   Para añadir un equipo, copia un bloque dentro de la lista.
+*/
+window.TCCB_EQUIPOS = {
+  masculina: [],
+  femenina: [
+    {
+      nombre: "Club Básquet Benalmádena",
+      foto: "assets/equipos/foto-cb-benalmadena.jpg",
+      escudo: "assets/equipos/org-cb-benalmadena.png",
+      jugadores: []
+    },
+    {
+      nombre: "Baloncesto Luther King La Laguna",
+      foto: "assets/equipos/foto-luther-king.jpg",
+      encuadre: "contain",
+      escudo: "assets/equipos/escudo-luther-king.png",
+      jugadores: []
+    },
+    {
+      nombre: "Fundación Unicaja Baloncesto",
+      foto: "assets/equipos/foto-unicaja.jpg",
+      escudo: "assets/equipos/escudo-unicaja.png",
+      jugadores: []
+    },
+    {
+      nombre: "Club Baloncesto El Palo",
+      foto: "assets/equipos/foto-el-palo.jpg",
+      escudo: "assets/equipos/org-cb-el-palo.png",
+      jugadores: []
+    },
+    {
+      nombre: "Club Joventut Badalona Inf Fem 2",
+      foto: "assets/equipos/foto-joventut.jpg",
+      escudo: "assets/equipos/escudo-joventut.png",
+      escudoColor: true,
+      jugadores: []
+    },
+    {
+      nombre: "Vircell FCBG",
+      foto: "assets/equipos/foto-vircell.jpg",
+      escudo: "assets/equipos/escudo-vircell.png",
+      jugadores: []
+    },
+    {
+      nombre: "Sport Córdoba La Salle",
+      foto: "assets/equipos/foto-la-salle.jpg",
+      escudo: "assets/equipos/escudo-la-salle.png",
+      jugadores: []
+    },
+    {
+      nombre: "CB Ciudad de Dos Hermanas",
+      foto: "assets/equipos/foto-dos-hermanas.jpg",
+      escudo: "assets/equipos/escudo-dos-hermanas.png",
+      jugadores: []
+    },
+    {
+      nombre: "IFB Joventut Badalona",
+      foto: "assets/equipos/foto-ifb-joventut.jpg",
+      escudo: "assets/equipos/escudo-ifb-joventut.png",
+      jugadores: []
+    },
+    {
+      nombre: "Cordobasket",
+      foto: "assets/equipos/foto-cordobasket.jpg",
+      encuadre: "contain",
+      escudo: "assets/equipos/escudo-cordobasket.png",
+      jugadores: []
+    }
+  ]
+};
