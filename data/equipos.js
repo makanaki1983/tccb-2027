@@ -20,6 +20,24 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-niners-chemnitz-masculino.svg",
       escudo: "assets/equipos/escudo-niners-chemnitz-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "Club Joventut de Badalona",
+      foto: "assets/equipos/foto-joventut-badalona-masculino.svg",
+      escudo: "assets/equipos/escudo-joventut-badalona-masculino.svg",
+      jugadores: []
+    },
+    {
+      nombre: "Salvador Escoda Basket Almeda",
+      foto: "assets/equipos/foto-basket-almeda-masculino.svg",
+      escudo: "assets/equipos/escudo-basket-almeda-masculino.svg",
+      jugadores: []
+    },
+    {
+      nombre: "Nacionalinė KA I Gym+",
+      foto: "assets/equipos/foto-nacionaline-ka-masculino.svg",
+      escudo: "assets/equipos/escudo-nacionaline-ka-masculino.svg",
+      jugadores: []
     }
   ],
   femenina: [
