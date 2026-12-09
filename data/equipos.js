@@ -8,7 +8,14 @@
    Para añadir un equipo, copia un bloque dentro de la lista.
 */
 window.TCCB_EQUIPOS = {
-  masculina: [],
+  masculina: [
+    {
+      nombre: "Club Básquet Benalmádena",
+      foto: "assets/equipos/foto-cb-benalmadena-masculino.svg",
+      escudo: "assets/equipos/escudo-cb-benalmadena-masculino.svg",
+      jugadores: []
+    }
+  ],
   femenina: [
     {
       nombre: "Club Básquet Benalmádena",
