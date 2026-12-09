@@ -38,6 +38,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-nacionaline-ka-masculino.svg",
       escudo: "assets/equipos/escudo-nacionaline-ka-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "KA Žalgiris",
+      foto: "assets/equipos/foto-ka-zalgiris-masculino.svg",
+      escudo: "assets/equipos/escudo-ka-zalgiris-masculino.svg",
+      jugadores: []
     }
   ],
   femenina: [
