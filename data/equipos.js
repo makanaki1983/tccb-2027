@@ -121,6 +121,12 @@ window.TCCB_EQUIPOS = {
       encuadre: "contain",
       escudo: "assets/equipos/escudo-cordobasket.png",
       jugadores: []
+    },
+    {
+      nombre: "EM EL OLIVAR",
+      foto: "assets/equipos/foto-em-el-olivar-femenino.svg",
+      escudo: "assets/equipos/escudo-em-el-olivar-femenino.svg",
+      jugadores: []
     }
   ]
 };
