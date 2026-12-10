@@ -111,7 +111,10 @@
       // Enlaces de vídeo: añade aquí cada partido con su enlace de YouTube.
       // Ejemplo: { titulo: "Final masculina 2026", detalle: "Edición XX", youtube: "https://www.youtube.com/watch?v=XXXX" }
       const PARTIDOS_EN_DIRECTO = [];
-      const FINALES_OTRAS_EDICIONES = [];
+      const FINALES_OTRAS_EDICIONES = [
+        { titulo: "Real Madrid – Žalgiris", detalle: "Final masculina · Edición XX (2026)", youtube: "https://www.youtube.com/live/qOopHbuwSUQ" },
+        { titulo: "CB Santfeliuenc – Valencia Basket", detalle: "Final femenina · Edición XX (2026)", youtube: "https://www.youtube.com/live/jPJtdooqpXE" }
+      ];
 
       function youtubeId(url) {
         const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
