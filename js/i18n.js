@@ -10,6 +10,8 @@
     "Saltar al contenido": "Skip to content",
     "Abrir menú": "Open menu",
     "Cerrar menú": "Close menu",
+    "Ampliar foto": "Enlarge photo",
+    "Cerrar": "Close",
     "Principal": "Main",
     "Inicio": "Home",
     "Noticias": "News",

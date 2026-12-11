@@ -110,6 +110,62 @@
     tick();
   }
 
+
+  function protectPhoto(el) {
+    el.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+    el.addEventListener("dragstart", function (event) { event.preventDefault(); });
+    el.querySelectorAll("img").forEach(function (img) {
+      img.draggable = false;
+      img.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+    });
+  }
+
+  var lightbox = null;
+  function openLightbox(src, name) {
+    closeLightbox();
+    lightbox = document.createElement("div");
+    lightbox.className = "photo-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", name);
+    var img = document.createElement("img");
+    img.className = "photo-lightbox-img";
+    img.src = src;
+    img.alt = name;
+    img.draggable = false;
+    var caption = document.createElement("p");
+    caption.className = "photo-lightbox-caption";
+    caption.textContent = name;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "photo-lightbox-close";
+    close.setAttribute("aria-label", "Cerrar");
+    close.title = "Cerrar";
+    close.textContent = "\u00d7";
+    close.addEventListener("click", closeLightbox);
+    lightbox.appendChild(img);
+    lightbox.appendChild(caption);
+    lightbox.appendChild(close);
+    protectPhoto(lightbox);
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.body.appendChild(lightbox);
+    document.body.classList.add("lightbox-open");
+    close.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.remove();
+    lightbox = null;
+    document.body.classList.remove("lightbox-open");
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeLightbox();
+  });
+
   function renderEquipos() {
     document.querySelectorAll(".equipos-root").forEach(function (root) {
       renderEquiposEn(root, root.getAttribute("data-categoria") || document.body.getAttribute("data-categoria"));
@@ -153,7 +209,22 @@
       plate.appendChild(title);
       article.appendChild(plate);
 
-      article.appendChild(frame(team.foto, team.nombre || "Equipo", "frame-team", "Foto pendiente", team.encuadre));
+      var photoFrame = frame(team.foto, team.nombre || "Equipo", "frame-team", "Foto pendiente", team.encuadre);
+      if (team.foto) {
+        var photoBtn = document.createElement("button");
+        photoBtn.type = "button";
+        photoBtn.className = "team-photo-btn";
+        photoBtn.setAttribute("aria-label", "Ampliar foto");
+        photoBtn.title = "Ampliar foto";
+        photoBtn.appendChild(photoFrame);
+        protectPhoto(photoBtn);
+        photoBtn.addEventListener("click", function () {
+          openLightbox(team.foto, team.nombre || "Equipo");
+        });
+        article.appendChild(photoBtn);
+      } else {
+        article.appendChild(photoFrame);
+      }
 
       var players = team.jugadores || [];
       if (players.length) {
