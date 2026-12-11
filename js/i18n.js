@@ -150,7 +150,7 @@
     "Calendario de prueba (edición 2024)": "Test schedule (2024 edition)",
     "Activa JavaScript para ver el calendario.": "Enable JavaScript to see the schedule.",
     "Grupos": "Groups",
-    "Clasificación de cada grupo con los resultados del calendario.": "Standings for each group from the schedule results.",
+    "La clasificación se actualiza una vez los partidos vayan finalizando. En algunos casos puede tardar y se actualizará al final de cada jornada.": "The standings are updated as matches finish. In some cases this may take a while and they will be updated at the end of each round of games.",
     "Activa JavaScript para ver las clasificaciones.": "Enable JavaScript to see the standings.",
     "PJ": "P",
     "PG": "W",
