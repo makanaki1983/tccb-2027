@@ -584,7 +584,7 @@
 
     var note = document.createElement("p");
     note.className = "standings-note";
-    note.textContent = "Puntos de clasificación: 2 por victoria y 1 por derrota. La clasificación se actualiza automáticamente al introducir los resultados en el calendario.";
+    note.textContent = "Puntos de clasificación: 2 por victoria y 1 por derrota. La clasificación se actualiza una vez los partidos vayan finalizando. En algunos casos puede tardar y se actualizará al final de cada jornada.";
 
     root.replaceChildren(tabs, board, note);
 
