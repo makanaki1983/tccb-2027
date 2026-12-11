@@ -12,7 +12,7 @@
 
   function frame(src, alt, ratioClass, pendingText, fit) {
     var wrap = document.createElement("div");
-    wrap.className = "frame " + ratioClass + (fit === "contain" ? " frame-contain" : "");
+    wrap.className = "frame " + ratioClass + (fit === "contain" ? " frame-contain" : fit === "top" ? " frame-top" : "");
     if (!src) {
       wrap.appendChild(pendingBox(pendingText));
       return wrap;

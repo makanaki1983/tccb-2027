@@ -124,6 +124,7 @@ window.TCCB_EQUIPOS = {
     {
       nombre: "Cordobasket",
       foto: "assets/equipos/foto-cordobasket.jpg",
+      encuadre: "top",
       escudo: "assets/equipos/escudo-cordobasket.png",
       jugadores: []
     },
