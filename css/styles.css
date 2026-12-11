@@ -1569,3 +1569,6 @@ a.phone:hover {
 .visits-number{color:var(--orange);font-size:1.6em;font-weight:700;font-variant-numeric:tabular-nums}
 .tv-badge{display:inline-flex;align-items:center;gap:.55rem}
 .tv-badge-logo{height:30px;width:auto}
+.brand{gap:.5rem}
+.brand img.brand-club{width:auto;height:52px;object-fit:contain;border-radius:0}
+@media (max-width:640px){.brand img.brand-club{height:40px}}
