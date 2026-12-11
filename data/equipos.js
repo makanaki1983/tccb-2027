@@ -56,6 +56,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-ebg-malaga-masculino.svg",
       escudo: "assets/equipos/escudo-ebg-malaga-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "Fundación Unicaja Baloncesto",
+      foto: "assets/equipos/foto-unicaja-masculino.svg",
+      escudo: "assets/equipos/escudo-unicaja.png",
+      jugadores: []
     }
   ],
   femenina: [
