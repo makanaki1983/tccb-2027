@@ -1691,3 +1691,8 @@ body.lightbox-open{overflow:hidden}
 .ig-card .ig-text,.ig-card .ig-link{display:none}
 .ig-card .ig-date{font-size:.68rem}
 @media (max-width:900px){.ig-grid{grid-template-columns:repeat(6,1fr)}}
+.ig-section{padding:1.2rem 0}
+.ig-section h2{font-size:1.15rem;margin:0 0 .2rem}
+.ig-sub{font-size:.85rem;margin:0 0 .7rem}
+.ig-grid{max-width:520px;gap:.45rem}
+.ig-card .ig-date{display:none}
