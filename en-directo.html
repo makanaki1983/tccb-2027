@@ -83,7 +83,7 @@
           <p class="video-empty" id="directo-vacio">Próximamente: los directos del torneo se anunciarán aquí.</p>
           <h2 style="margin-top:3rem;">Finales de otras ediciones</h2>
           <p>Revive las finales de ediciones anteriores del Torneo Cementos Cosmos.</p>
-          <div class="video-grid" id="finales-grid"></div>
+          <div id="finales-grid"></div>
           <p class="video-empty" id="finales-vacio">Próximamente: estamos preparando las finales de otras ediciones.</p>
         </div>
       </section>
@@ -112,8 +112,13 @@
       // Ejemplo: { titulo: "Final masculina 2026", detalle: "Edición XX", youtube: "https://www.youtube.com/watch?v=XXXX" }
       const PARTIDOS_EN_DIRECTO = [];
       const FINALES_OTRAS_EDICIONES = [
-        { titulo: "Real Madrid – Žalgiris", detalle: "Final masculina · Edición XX (2026)", youtube: "https://www.youtube.com/live/qOopHbuwSUQ" },
-        { titulo: "CB Santfeliuenc – Valencia Basket", detalle: "Final femenina · Edición XX (2026)", youtube: "https://www.youtube.com/live/jPJtdooqpXE" }
+        { titulo: "Real Madrid – Žalgiris", detalle: "Final masculina · Edición XX", anio: 2026, youtube: "https://www.youtube.com/live/qOopHbuwSUQ" },
+        { titulo: "CB Santfeliuenc – Valencia Basket", detalle: "Final femenina · Edición XX", anio: 2026, youtube: "https://www.youtube.com/live/jPJtdooqpXE" },
+        { titulo: "Barça – Valencia Basket", detalle: "Final masculina · XVI Torneo FYM Benalmádena", anio: 2022, youtube: "https://www.youtube.com/watch?v=wz6jw3ARufE" },
+        { titulo: "Femenina Sant Adrià – Maresme 3 Viles", detalle: "Final femenina · XVI Torneo FYM Benalmádena", anio: 2022, youtube: "https://www.youtube.com/watch?v=d1njHTqT8L8" },
+        { titulo: "Barcelona – Unicaja", detalle: "Final masculina · XV Torneo FYM Benalmádena", anio: 2020, youtube: "https://www.youtube.com/watch?v=p2wxy8amwZY" },
+        { titulo: "Valencia Basket – Santa Cruz", detalle: "Final femenina · XV Torneo FYM Benalmádena", anio: 2020, youtube: "https://www.youtube.com/watch?v=0xfL1jUnoZI" },
+        { titulo: "Unicaja Andalucía – Real Madrid", detalle: "Final · XIV Torneo FYM Benalmádena", anio: 2019, youtube: "https://www.youtube.com/watch?v=nWHIP99jLQI" }
       ];
 
       function youtubeId(url) {
@@ -141,7 +146,22 @@
         });
       }
       pintarVideos(PARTIDOS_EN_DIRECTO, 'directo-grid', 'directo-vacio');
-      pintarVideos(FINALES_OTRAS_EDICIONES, 'finales-grid', 'finales-vacio');
+      (function () {
+        const cont = document.getElementById('finales-grid');
+        const anios = [...new Set(FINALES_OTRAS_EDICIONES.map(function (p) { return p.anio; }))].sort(function (a, b) { return b - a; });
+        if (FINALES_OTRAS_EDICIONES.length) document.getElementById('finales-vacio').style.display = 'none';
+        anios.forEach(function (anio) {
+          const h = document.createElement('h3');
+          h.className = 'video-anio';
+          h.textContent = anio;
+          cont.appendChild(h);
+          const grid = document.createElement('div');
+          grid.className = 'video-grid';
+          grid.id = 'finales-' + anio;
+          cont.appendChild(grid);
+          pintarVideos(FINALES_OTRAS_EDICIONES.filter(function (p) { return p.anio === anio; }), 'finales-' + anio, 'finales-vacio');
+        });
+      })();
     </script>
   </body>
 </html>

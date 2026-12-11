@@ -1558,3 +1558,4 @@ a.phone:hover {
 .video-meta{color:#e8590c;font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
 .video-btn{margin:.8rem 1rem 0;background:#10005A;color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font-weight:700;cursor:pointer}
 .video-empty{opacity:.75}
+.video-anio{font-family:Oswald,sans-serif;font-size:1.8rem;color:#10005A;margin:2rem 0 0;border-bottom:3px solid #e8590c;display:inline-block;padding-bottom:.15rem}
