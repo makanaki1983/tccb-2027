@@ -1566,3 +1566,4 @@ a.phone:hover {
 .visits-counter{width:min(560px,92%)}
 .visits-phrase{margin:0;color:#fff;font-family:var(--font-display);font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.5}
 .visits-phrase img{height:34px;width:auto;vertical-align:middle;margin:0 .25rem}
+.visits-number{color:var(--orange);font-size:1.6em;font-weight:700;font-variant-numeric:tabular-nums}

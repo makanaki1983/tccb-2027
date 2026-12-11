@@ -73,9 +73,7 @@
       </section>
     </main>
       <div class="visits-counter">
-        <p class="visits-phrase">Nos han visitado
-          <img src="https://visitor-badge.laobi.icu/badge?page_id=torneo-cementos-cosmos-2027&left_text=&left_color=%2310005A&right_color=%23e8590c" alt="número de visitas" loading="lazy">
-          amigos del Torneo Cementos Cosmos Benalmádena.</p>
+        <p class="visits-phrase">Nos han visitado <span class="visits-number" id="visits-number">…</span> amigos del Torneo Cementos Cosmos Benalmádena.</p>
       </div>
     <footer class="site-footer">
       <div class="wrap footer-inner">
@@ -116,5 +114,12 @@
     }
     </script>
     <script src="js/main.js"></script>
+      <script>
+      fetch('https://tccb.goatcounter.com/counter/TOTAL.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { document.getElementById('visits-number').textContent = d.count; })
+        .catch(function () {});
+    </script>
+    <script data-goatcounter="https://tccb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
