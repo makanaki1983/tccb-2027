@@ -1673,4 +1673,4 @@ body.lightbox-open{overflow:hidden}
 .photo-lightbox-caption{margin:0;color:var(--white);font-family:var(--font-display);font-size:1.25rem;letter-spacing:.04em;text-align:center}
 .photo-lightbox-close{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(8,0,40,.8);color:var(--white);font-size:1.6rem;line-height:1;cursor:pointer}
 .photo-lightbox-close:hover{background:var(--orange);color:var(--navy)}
-.frame-top img{object-position:50% 12%}
+.frame-top img{object-position:50% 36%}
