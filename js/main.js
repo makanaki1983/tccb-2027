@@ -390,11 +390,17 @@
       return true;
     }
 
-    function side(name) {
+    function side(name, result) {
       var node = document.createElement("span");
       node.className = "match-side";
       node.appendChild(teamBadge(name));
       node.appendChild(document.createTextNode(name || "Equipo"));
+      if (result !== undefined && result !== null && String(result).trim() !== "") {
+        var score = document.createElement("span");
+        score.className = "side-score";
+        score.textContent = String(result).trim();
+        node.appendChild(score);
+      }
       return node;
     }
 
@@ -420,20 +426,18 @@
         label.textContent = match.etiqueta;
         teams.appendChild(label);
       } else {
-        teams.appendChild(side(match.local));
-        teams.appendChild(side(match.visitante));
-      }
-      var score = document.createElement("p");
-      score.className = "match-score";
-      if (hasResult(match)) {
-        score.textContent = String(match.resultadoLocal).trim() + " – " + String(match.resultadoVisitante).trim();
-      } else {
-        score.textContent = "Pendiente";
+        teams.appendChild(side(match.local, hasResult(match) ? match.resultadoLocal : null));
+        teams.appendChild(side(match.visitante, hasResult(match) ? match.resultadoVisitante : null));
       }
       card.appendChild(time);
       card.appendChild(meta);
       card.appendChild(teams);
-      card.appendChild(score);
+      if (!hasResult(match)) {
+        var score = document.createElement("p");
+        score.className = "match-score";
+        score.textContent = "Pendiente";
+        card.appendChild(score);
+      }
       return card;
     }
 
