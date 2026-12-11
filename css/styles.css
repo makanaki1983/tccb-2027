@@ -1576,3 +1576,12 @@ a.phone:hover {
 .news-empty p{margin:.4rem 0}
 .participantes-filtro{display:flex;align-items:center;gap:.6rem;justify-content:flex-start;margin:1.2rem 0 .4rem;font-weight:700}
 .participantes-filtro select{font:inherit;padding:.45rem .7rem;border-radius:10px;border:1px solid var(--line)}
+@media (max-width:640px){
+  .header-inner{gap:.4rem;width:calc(100% - .8rem)}
+  .brand{gap:.3rem}
+  .brand img{width:44px;height:44px}
+  .brand img.brand-club{height:32px}
+  .cosmos-link img,.unicaja-link img{height:20px;max-width:64px}
+  .sponsor-pill{gap:.35rem;padding:.3rem .45rem}
+  .nav-toggle{width:42px;height:42px;flex:0 0 auto}
+}
