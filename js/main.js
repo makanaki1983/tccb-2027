@@ -493,8 +493,185 @@
     draw();
   }
 
+  function renderClasificaciones() {
+    var root = document.getElementById("clasificaciones-root");
+    if (!root) return;
+    var grupos = window.TCCB_GRUPOS || {};
+    var matches = window.TCCB_CALENDARIO || [];
+    var state = { categoria: "todos" };
+
+    function initials(name) {
+      if (TEAM_INITIALS[name]) return TEAM_INITIALS[name];
+      var words = String(name || "Equipo").split(/\s+/).filter(function (w) {
+        return ["de", "la", "el", "los", "las"].indexOf(w.toLowerCase()) === -1;
+      });
+      if (words.length === 1) return words[0].charAt(0).toUpperCase();
+      return words.slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+    }
+    function badge(name) {
+      var src = TEAM_CRESTS[name];
+      if (!src) {
+        var span = document.createElement("span");
+        span.className = "initials-badge";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = initials(name);
+        return span;
+      }
+      var img = document.createElement("img");
+      img.className = "mini-crest crest-color";
+      img.src = src;
+      img.alt = "";
+      img.width = 22;
+      img.height = 22;
+      img.addEventListener("error", function () {
+        var span = document.createElement("span");
+        span.className = "initials-badge";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = initials(name);
+        img.replaceWith(span);
+      });
+      return img;
+    }
+
+    function computeStandings(cat, grupo) {
+      var table = {};
+      ((grupos[cat] && grupos[cat][grupo]) || []).forEach(function (name) {
+        table[name] = { equipo: name, pj: 0, pg: 0, pp: 0, pf: 0, pc: 0, pts: 0 };
+      });
+      matches.forEach(function (m) {
+        if (m.categoria !== cat || m.grupo !== grupo || m.fase !== "grupos") return;
+        var rl = Number(m.resultadoLocal);
+        var rv = Number(m.resultadoVisitante);
+        if (String(m.resultadoLocal).trim() === "" || String(m.resultadoVisitante).trim() === "" ||
+            !isFinite(rl) || !isFinite(rv)) return;
+        var local = table[m.local];
+        var visitante = table[m.visitante];
+        if (!local || !visitante) return;
+        local.pj++; visitante.pj++;
+        local.pf += rl; local.pc += rv;
+        visitante.pf += rv; visitante.pc += rl;
+        if (rl > rv) { local.pg++; visitante.pp++; local.pts += 2; visitante.pts += 1; }
+        else if (rv > rl) { visitante.pg++; local.pp++; visitante.pts += 2; local.pts += 1; }
+      });
+      return Object.keys(table).map(function (k) { return table[k]; }).sort(function (a, b) {
+        return b.pts - a.pts ||
+          (b.pf - b.pc) - (a.pf - a.pc) ||
+          b.pf - a.pf ||
+          a.equipo.localeCompare(b.equipo, "es");
+      });
+    }
+
+    var tabs = document.createElement("div");
+    tabs.className = "day-tabs standings-tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Categoría");
+    [["todos", "Todos"], ["masculina", "Masculina"], ["femenina", "Femenina"]].forEach(function (opt) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "day-tab";
+      button.setAttribute("role", "tab");
+      button.dataset.categoria = opt[0];
+      button.textContent = opt[1];
+      button.addEventListener("click", function () {
+        state.categoria = opt[0];
+        draw();
+      });
+      tabs.appendChild(button);
+    });
+
+    var board = document.createElement("div");
+    board.className = "standings-board";
+
+    var note = document.createElement("p");
+    note.className = "standings-note";
+    note.textContent = "Puntos de clasificación: 2 por victoria y 1 por derrota. La clasificación se actualiza automáticamente al introducir los resultados en el calendario.";
+
+    root.replaceChildren(tabs, board, note);
+
+    function groupTable(cat, grupo) {
+      var card = document.createElement("article");
+      card.className = "standings-card";
+      var h = document.createElement("h3");
+      h.textContent = "Grupo " + grupo;
+      card.appendChild(h);
+      var wrap = document.createElement("div");
+      wrap.className = "standings-table-wrap";
+      var table = document.createElement("table");
+      table.className = "standings-table";
+      var thead = document.createElement("thead");
+      var headRow = document.createElement("tr");
+      ["#", "Equipo", "PJ", "PG", "PP", "PF", "PC", "Dif", "Pts"].forEach(function (label) {
+        var th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      var tbody = document.createElement("tbody");
+      computeStandings(cat, grupo).forEach(function (row, i) {
+        var tr = document.createElement("tr");
+        var pos = document.createElement("td");
+        pos.className = "standings-pos";
+        pos.textContent = String(i + 1);
+        tr.appendChild(pos);
+        var team = document.createElement("td");
+        team.className = "standings-team";
+        team.appendChild(badge(row.equipo));
+        team.appendChild(document.createTextNode(row.equipo));
+        tr.appendChild(team);
+        [row.pj, row.pg, row.pp, row.pf, row.pc,
+         (row.pf - row.pc > 0 ? "+" : "") + (row.pf - row.pc), row.pts].forEach(function (value, j) {
+          var td = document.createElement("td");
+          if (j === 6) td.className = "standings-pts";
+          td.textContent = String(value);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      card.appendChild(wrap);
+      return card;
+    }
+
+    function categorySection(cat, withHeading) {
+      var section = document.createElement("section");
+      section.className = "standings-cat " + cat;
+      if (withHeading) {
+        var h = document.createElement("h2");
+        h.className = "standings-cat-title";
+        h.textContent = categoriaLabel(cat);
+        section.appendChild(h);
+      }
+      var grid = document.createElement("div");
+      grid.className = "standings-grid";
+      ["A", "B", "C", "D"].forEach(function (grupo) {
+        grid.appendChild(groupTable(cat, grupo));
+      });
+      section.appendChild(grid);
+      return section;
+    }
+
+    function draw() {
+      tabs.querySelectorAll(".day-tab").forEach(function (button) {
+        button.setAttribute("aria-selected", button.dataset.categoria === state.categoria ? "true" : "false");
+      });
+      board.replaceChildren();
+      if (state.categoria === "todos") {
+        board.appendChild(categorySection("masculina", true));
+        board.appendChild(categorySection("femenina", true));
+      } else {
+        board.appendChild(categorySection(state.categoria, false));
+      }
+    }
+
+    draw();
+  }
+
   setupNav();
   setupCountdown();
   renderEquipos();
   renderCalendario();
+  renderClasificaciones();
 })();

@@ -1625,3 +1625,29 @@ a.phone:hover {
 .lang-btn{display:inline-flex;align-items:center;gap:.28rem}
 .lang-flag{font-size:.95rem;line-height:1}
 @media (max-width:640px){.lang-flag{font-size:.85rem}.lang-btn{gap:.18rem}}
+
+/* Botones de acceso rápido en Inicio */
+.quick-links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.4rem 0 .4rem}
+.btn-quick{min-height:58px;padding:.9rem 2.2rem;font-size:1.15rem;box-shadow:var(--shadow)}
+
+/* Clasificaciones */
+.standings-tabs{justify-content:flex-start;margin:1rem 0 1.2rem}
+.standings-cat{margin-bottom:2rem}
+.standings-cat-title{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.05em;color:var(--white);margin:0 0 .8rem}
+.standings-cat.masculina .standings-cat-title{color:var(--orange)}
+.standings-cat.femenina .standings-cat-title{color:var(--cyan)}
+.standings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.standings-card{background:rgba(8,0,40,.45);border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem 1rem;min-width:0}
+.standings-card h3{margin:0 0 .6rem;color:var(--white);font-family:var(--font-display);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.standings-table-wrap{overflow-x:auto}
+.standings-table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--white)}
+.standings-table th,.standings-table td{padding:.35rem .3rem;text-align:center;white-space:nowrap}
+.standings-table thead th{color:var(--cyan);font-family:var(--font-display);font-weight:500;letter-spacing:.05em;border-bottom:2px solid var(--orange)}
+.standings-table tbody tr{border-bottom:1px solid var(--line)}
+.standings-table tbody tr:last-child{border-bottom:0}
+.standings-table th:nth-child(2),.standings-team{text-align:left}
+.standings-team{display:flex;align-items:center;gap:.45rem;font-weight:600}
+.standings-pos{color:var(--orange);font-weight:700}
+.standings-pts{color:var(--orange);font-weight:800;font-size:1.02rem}
+.standings-note{color:var(--grey);font-size:.92rem;margin:.4rem 0 2rem}
+@media (max-width:900px){.standings-grid{grid-template-columns:1fr}}
