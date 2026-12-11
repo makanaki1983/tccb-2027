@@ -150,7 +150,7 @@
     "Calendario de prueba (edición 2024)": "Test schedule (2024 edition)",
     "Activa JavaScript para ver el calendario.": "Enable JavaScript to see the schedule.",
     "Grupos": "Groups",
-    "Clasificación de cada grupo, actualizada automáticamente con los resultados del calendario.": "Standings for each group, updated automatically from the schedule results.",
+    "Clasificación de cada grupo con los resultados del calendario.": "Standings for each group from the schedule results.",
     "Activa JavaScript para ver las clasificaciones.": "Enable JavaScript to see the standings.",
     "PJ": "P",
     "PG": "W",
