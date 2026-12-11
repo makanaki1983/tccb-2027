@@ -21,7 +21,7 @@ window.TCCB_GRUPOS = {
 };
 
 window.TCCB_CALENDARIO = [
-  { dia: "2027-02-25", hora: "17:30", sede: "Polideportivo Arroyo de la Miel", pista: "1", categoria: "femenina", grupo: "D", fase: "grupos", local: "Benalmádena", visitante: "Virgen del Carmen", etiqueta: "", resultadoLocal: "", resultadoVisitante: "" },
+  { dia: "2027-02-25", hora: "17:30", sede: "Polideportivo Arroyo de la Miel", pista: "1", categoria: "femenina", grupo: "D", fase: "grupos", local: "Benalmádena", visitante: "Virgen del Carmen", etiqueta: "", resultadoLocal: 56, resultadoVisitante: 67 },
   { dia: "2027-02-25", hora: "17:30", sede: "Polideportivo Arroyo de la Miel", pista: "2", categoria: "femenina", grupo: "B", fase: "grupos", local: "El Palo", visitante: "Estudiantes", etiqueta: "", resultadoLocal: "", resultadoVisitante: "" },
   { dia: "2027-02-25", hora: "18:40", sede: "Polideportivo Arroyo de la Miel", pista: "1", categoria: "femenina", grupo: "C", fase: "grupos", local: "Joventut", visitante: "Ciudad de Córdoba", etiqueta: "", resultadoLocal: "", resultadoVisitante: "" },
   { dia: "2027-02-25", hora: "18:40", sede: "Polideportivo Arroyo de la Miel", pista: "2", categoria: "femenina", grupo: "B", fase: "grupos", local: "Puerto Real", visitante: "Valencia Basket", etiqueta: "", resultadoLocal: "", resultadoVisitante: "" },
