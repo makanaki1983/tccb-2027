@@ -133,6 +133,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-em-el-olivar-femenino.svg",
       escudo: "assets/equipos/escudo-em-el-olivar-femenino.svg",
       jugadores: []
+    },
+    {
+      nombre: "Colegio Virgen del Carmen",
+      foto: "assets/equipos/foto-virgen-del-carmen-femenino.svg",
+      escudo: "assets/equipos/escudo-virgen-del-carmen-femenino.svg",
+      jugadores: []
     }
   ]
 };
