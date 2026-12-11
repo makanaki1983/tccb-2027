@@ -1560,3 +1560,6 @@ a.phone:hover {
 .video-empty{opacity:.75}
 .video-anio{font-family:Oswald,sans-serif;font-size:1.8rem;color:#10005A;margin:2rem 0 0;border-bottom:3px solid #e8590c;display:inline-block;padding-bottom:.15rem}
 .side-score{margin-left:auto;color:var(--orange);font-family:var(--font-display);font-size:1.35rem;font-weight:700;padding-left:1rem}
+.visits-counter{width:min(300px,90%);margin:1.5rem auto 2rem;background:rgba(11,0,68,.92);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:14px;padding:1rem .5rem .9rem;text-align:center}
+.visits-label{display:block;color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.55rem}
+.visits-counter img{height:34px;width:auto}
