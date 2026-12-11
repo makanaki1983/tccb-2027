@@ -355,11 +355,15 @@
 
   function applyLang() {
     applying = true;
+    if (typeof observer !== "undefined") observer.disconnect();
     document.documentElement.lang = lang;
     walk(document);
     applyVisitsPhrase();
     updateSelector();
     applying = false;
+    if (typeof observer !== "undefined" && document.body) {
+      observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    }
   }
 
   function setLang(next) {
