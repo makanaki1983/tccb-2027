@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261211n">
-    <script src="js/i18n.js?v=20261211n"></script>
+    <link rel="stylesheet" href="css/styles.css?v=20261211o">
+    <script src="js/i18n.js?v=20261211o"></script>
   </head>
   <body data-page="inicio">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -120,12 +120,20 @@
       }
     }
     </script>
-    <script src="js/main.js?v=20261211n"></script>
+    <script src="js/main.js?v=20261211o"></script>
       <script>
-      fetch('https://tccb.goatcounter.com/counter/TOTAL.json')
-        .then(function (r) { return r.json(); })
-        .then(function (d) { document.getElementById('visits-number').textContent = d.count; })
-        .catch(function () {});
+      (function () {
+        var paths = ['/', '/index.html', '/noticias.html', '/historia.html', '/sedes.html', '/participantes.html', '/masculina.html', '/femenina.html', '/calendario.html', '/clasificaciones.html', '/en-directo.html', '/alojamiento.html', '/ediciones.html', '/palmares.html', '/tienda.html', '/imagenes.html', '/patrocinadores.html', '/contacto.html'];
+        Promise.all(paths.map(function (path) {
+          return fetch('https://tccb.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+            .then(function (r) { return r.json(); })
+            .then(function (d) { return parseInt(String(d.count).replace(/[^0-9]/g, ''), 10) || 0; })
+            .catch(function () { return 0; });
+        })).then(function (counts) {
+          var total = counts.reduce(function (a, b) { return a + b; }, 0);
+          document.getElementById('visits-number').textContent = total.toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES');
+        });
+      })();
     </script>
     <script data-goatcounter="https://tccb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
