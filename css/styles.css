@@ -1686,3 +1686,8 @@ body.lightbox-open{overflow:hidden}
 .ig-link{padding:0 .9rem;color:var(--orange);font-weight:700;font-size:.9rem}
 @media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.ig-grid{gap:.6rem}.ig-text{font-size:.88rem}}
+.ig-grid{grid-template-columns:repeat(6,1fr);gap:.6rem;max-width:680px;margin:0 auto}
+.ig-card{padding:.3rem}
+.ig-card .ig-text,.ig-card .ig-link{display:none}
+.ig-card .ig-date{font-size:.68rem}
+@media (max-width:900px){.ig-grid{grid-template-columns:repeat(6,1fr)}}
