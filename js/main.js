@@ -111,9 +111,16 @@
   }
 
   function renderEquipos() {
-    var root = document.getElementById("equipos-root");
-    if (!root) return;
-    var categoria = document.body.getAttribute("data-categoria");
+    document.querySelectorAll(".equipos-root").forEach(function (root) {
+      renderEquiposEn(root, root.getAttribute("data-categoria") || document.body.getAttribute("data-categoria"));
+    });
+    var legacy = document.getElementById("equipos-root");
+    if (legacy && !legacy.classList.contains("equipos-root")) {
+      renderEquiposEn(legacy, document.body.getAttribute("data-categoria"));
+    }
+  }
+
+  function renderEquiposEn(root, categoria) {
     var equipos = window.TCCB_EQUIPOS && window.TCCB_EQUIPOS[categoria];
     root.replaceChildren();
 
