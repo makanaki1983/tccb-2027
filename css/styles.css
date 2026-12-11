@@ -1618,3 +1618,7 @@ a.phone:hover {
   .nav-toggle{width:36px;height:36px}
   .lang-btn{font-size:.58rem;padding:.24rem .28rem}
 }
+.cards-sedes{display:flex;flex-wrap:wrap;justify-content:center}
+.cards-sedes .card{flex:0 1 calc(33.333% - .67rem)}
+@media (max-width:900px){.cards-sedes .card{flex-basis:calc(50% - .5rem)}}
+@media (max-width:600px){.cards-sedes .card{flex-basis:100%}}
