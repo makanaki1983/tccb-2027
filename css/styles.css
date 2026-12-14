@@ -1696,3 +1696,18 @@ body.lightbox-open{overflow:hidden}
 .ig-sub{font-size:.85rem;margin:0 0 .7rem}
 .ig-grid{max-width:520px;gap:.45rem}
 .ig-card .ig-date{display:none}
+
+/* Inicio: aire entre los logos Cosmos/Unicaja, el idioma y el menú */
+body[data-page="inicio"] .header-tools {
+  gap: 2.15rem;
+}
+@media (max-width: 640px) {
+  body[data-page="inicio"] .header-tools {
+    gap: 1.05rem;
+  }
+}
+@media (max-width: 400px) {
+  body[data-page="inicio"] .header-tools {
+    gap: 0.72rem;
+  }
+}
