@@ -859,6 +859,11 @@
       { id: "campeon-f", tab: "Campeón fem.", title: "¿Quién será el campeón femenino?", prefix: "home-campeon-f-", options: fem.map(function (n) { return { label: n, slug: pollSlug(n) }; }) }
     ];
 
+    var boxTitle = document.createElement("p");
+    boxTitle.className = "home-poll-box-title";
+    boxTitle.textContent = "¡Vota a los mejores del TCCB2027!";
+    root.appendChild(boxTitle);
+
     var tabs = document.createElement("div");
     tabs.className = "home-poll-tabs";
     tabs.setAttribute("role", "tablist");

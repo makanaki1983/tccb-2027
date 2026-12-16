@@ -176,6 +176,7 @@
     "Final": "Final",
     "Pendiente": "To be played",
     "¿Quién crees que ganará?": "Who do you think will win?",
+    "¡Vota a los mejores del TCCB2027!": "Vote for the best of TCCB2027!",
     "¿Cuál es la mejor afición del Torneo?": "Which team has the best fans?",
     "¿Quién será el campeón masculino?": "Who will be the boys' champion?",
     "¿Quién será el campeón femenino?": "Who will be the girls' champion?",

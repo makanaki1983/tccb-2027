@@ -1710,6 +1710,7 @@ body.lightbox-open{overflow:hidden}
 /* Encuestas de portada: una caja compacta con tres pestañas */
 .home-polls{width:min(560px,94%);margin:1.1rem auto .2rem;background:rgba(11,0,68,.92);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:14px;padding:.75rem .9rem .85rem;color:#fff;text-align:left}
 .home-polls:empty{display:none}
+.home-poll-box-title{margin:0 0 .55rem;text-align:center;font-weight:800;font-size:1.02rem;color:#fff}
 .home-poll-tabs{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:.65rem}
 .home-poll-tab{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.32rem .75rem;font-size:.8rem;font-family:inherit;cursor:pointer}
 .home-poll-tab:hover{border-color:var(--orange)}
