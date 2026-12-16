@@ -856,7 +856,7 @@
     var polls = [
       { id: "aficion", tab: "Afición", title: "¿Cuál es la mejor afición del Torneo?", prefix: "home-aficion-", options: aficion },
       { id: "campeon-m", tab: "Campeón masc.", title: "¿Quién será el campeón masculino?", prefix: "home-campeon-m-", options: masc.map(function (n) { return { label: n, slug: pollSlug(n) }; }) },
-      { id: "campeon-f", tab: "Campeona fem.", title: "¿Quién será la campeona femenina?", prefix: "home-campeon-f-", options: fem.map(function (n) { return { label: n, slug: pollSlug(n) }; }) }
+      { id: "campeon-f", tab: "Campeón fem.", title: "¿Quién será el campeón femenino?", prefix: "home-campeon-f-", options: fem.map(function (n) { return { label: n, slug: pollSlug(n) }; }) }
     ];
 
     var tabs = document.createElement("div");
