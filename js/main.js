@@ -825,8 +825,167 @@
     draw();
   }
 
+
+  /* Encuestas de portada: mejor afición, campeón masculino y campeona
+     femenina. Una caja con tres pestañas; desplegable + Votar y, tras
+     votar, top 5 con barras. Votos en Abacus (namespace tccb2027-poll),
+     un voto por navegador. Sin peticiones antes de votar. */
+  function setupHomePolls() {
+    var root = document.getElementById("home-polls");
+    var equipos = window.TCCB_EQUIPOS;
+    if (!root || !equipos) return;
+    var masc = (equipos.masculina || []).map(function (e) { return e.nombre; });
+    var fem = (equipos.femenina || []).map(function (e) { return e.nombre; });
+    if (!masc.length || !fem.length) return;
+
+    function pollSlug(name) {
+      return String(name).toLowerCase().normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44);
+    }
+    /* Afición: todos los equipos; los nombres repetidos en ambas
+       categorías se distinguen con sufijo masc./fem. */
+    var aficion = [];
+    masc.forEach(function (n) {
+      aficion.push({ label: fem.indexOf(n) >= 0 ? n + " (masc.)" : n, slug: pollSlug(n) + (fem.indexOf(n) >= 0 ? "-masc" : "") });
+    });
+    fem.forEach(function (n) {
+      aficion.push({ label: masc.indexOf(n) >= 0 ? n + " (fem.)" : n, slug: pollSlug(n) + (masc.indexOf(n) >= 0 ? "-fem" : "") });
+    });
+    var polls = [
+      { id: "aficion", tab: "Afición", title: "¿Cuál es la mejor afición del Torneo?", prefix: "home-aficion-", options: aficion },
+      { id: "campeon-m", tab: "Campeón masc.", title: "¿Quién será el campeón masculino?", prefix: "home-campeon-m-", options: masc.map(function (n) { return { label: n, slug: pollSlug(n) }; }) },
+      { id: "campeon-f", tab: "Campeona fem.", title: "¿Quién será la campeona femenina?", prefix: "home-campeon-f-", options: fem.map(function (n) { return { label: n, slug: pollSlug(n) }; }) }
+    ];
+
+    var tabs = document.createElement("div");
+    tabs.className = "home-poll-tabs";
+    tabs.setAttribute("role", "tablist");
+    root.appendChild(tabs);
+
+    polls.forEach(function (poll, pi) {
+      var voted = null;
+      try { voted = localStorage.getItem("tccb-home-poll-" + poll.id); } catch (e) {}
+      var loaded = false;
+
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "home-poll-tab" + (pi === 0 ? " sel" : "");
+      tab.textContent = poll.tab;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", pi === 0 ? "true" : "false");
+      tabs.appendChild(tab);
+
+      var panel = document.createElement("div");
+      panel.className = "home-poll-panel";
+      if (pi !== 0) panel.hidden = true;
+      var title = document.createElement("p");
+      title.className = "home-poll-title";
+      title.textContent = poll.title;
+      panel.appendChild(title);
+
+      var form = document.createElement("div");
+      form.className = "home-poll-form";
+      var select = document.createElement("select");
+      select.setAttribute("aria-label", poll.title);
+      var placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Elige un equipo";
+      select.appendChild(placeholder);
+      poll.options.forEach(function (opt) {
+        var o = document.createElement("option");
+        o.value = opt.slug;
+        o.textContent = opt.label;
+        select.appendChild(o);
+      });
+      var voteBtn = document.createElement("button");
+      voteBtn.type = "button";
+      voteBtn.className = "home-poll-vote";
+      voteBtn.textContent = "Votar";
+      voteBtn.disabled = true;
+      select.addEventListener("change", function () { voteBtn.disabled = !select.value; });
+      form.appendChild(select);
+      form.appendChild(voteBtn);
+      panel.appendChild(form);
+
+      var results = document.createElement("div");
+      results.className = "home-poll-results";
+      results.hidden = true;
+      panel.appendChild(results);
+      root.appendChild(panel);
+
+      function fetchCount(key) {
+        return fetch("https://abacus.jasoncameron.dev/get/tccb2027-poll/" + key)
+          .then(function (r) { return r.json(); })
+          .then(function (d) { return d && typeof d.value === "number" ? d.value : 0; })
+          .catch(function () { return 0; });
+      }
+      function showResults(counts) {
+        var total = counts.reduce(function (a, b) { return a + b; }, 0);
+        var rows = poll.options.map(function (opt, i) {
+          return { label: opt.label, slug: opt.slug, votes: counts[i], pct: total ? Math.round(counts[i] * 100 / total) : 0 };
+        }).sort(function (a, b) { return b.votes - a.votes; });
+        var top = rows.slice(0, 5);
+        var mine = rows.filter(function (r) { return r.slug === voted; })[0];
+        if (mine && top.indexOf(mine) < 0) top.push(mine);
+        results.replaceChildren();
+        top.forEach(function (r) {
+          var row = document.createElement("div");
+          row.className = "home-poll-row" + (r.slug === voted ? " sel" : "");
+          var name = document.createElement("span");
+          name.className = "hp-name";
+          name.textContent = r.label + (r.slug === voted ? " ✓" : "");
+          var pct = document.createElement("span");
+          pct.className = "hp-pct";
+          pct.textContent = r.pct + " %";
+          var bar = document.createElement("span");
+          bar.className = "hp-bar";
+          var fill = document.createElement("i");
+          fill.style.width = r.pct + "%";
+          bar.appendChild(fill);
+          row.appendChild(name);
+          row.appendChild(pct);
+          row.appendChild(bar);
+          results.appendChild(row);
+        });
+        form.hidden = true;
+        results.hidden = false;
+      }
+      function loadResults(overrideSlug, overrideValue) {
+        if (loaded && overrideSlug === undefined) return;
+        loaded = true;
+        Promise.all(poll.options.map(function (opt) {
+          if (opt.slug === overrideSlug && typeof overrideValue === "number") return Promise.resolve(overrideValue);
+          return fetchCount(poll.prefix + opt.slug);
+        })).then(showResults);
+      }
+      voteBtn.addEventListener("click", function () {
+        if (!select.value || voted) return;
+        voted = select.value;
+        voteBtn.disabled = true;
+        select.disabled = true;
+        try { localStorage.setItem("tccb-home-poll-" + poll.id, voted); } catch (e) {}
+        fetch("https://abacus.jasoncameron.dev/hit/tccb2027-poll/" + poll.prefix + voted)
+          .then(function (r) { return r.json(); })
+          .then(function (d) { loadResults(voted, d && typeof d.value === "number" ? d.value : undefined); })
+          .catch(function () { loadResults(); });
+      });
+      tab.addEventListener("click", function () {
+        tabs.querySelectorAll(".home-poll-tab").forEach(function (t) {
+          t.classList.toggle("sel", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        root.querySelectorAll(".home-poll-panel").forEach(function (pn) { pn.hidden = pn !== panel; });
+        if (voted) loadResults();
+      });
+      poll._panel = panel;
+      if (pi === 0 && voted) loadResults();
+    });
+  }
+
   setupNav();
   setupCountdown();
+  setupHomePolls();
   renderEquipos();
   renderCalendario();
   renderClasificaciones();

@@ -1706,3 +1706,24 @@ body.lightbox-open{overflow:hidden}
 .poll-bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:.6rem}
 .poll-bar i{display:block;height:100%;background:var(--orange)}
 .poll-pct{justify-content:space-between;font-size:.78rem;margin-top:.3rem;opacity:.9}
+
+/* Encuestas de portada: una caja compacta con tres pestañas */
+.home-polls{width:min(560px,94%);margin:1.1rem auto .2rem;background:rgba(11,0,68,.92);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:14px;padding:.75rem .9rem .85rem;color:#fff;text-align:left}
+.home-polls:empty{display:none}
+.home-poll-tabs{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:.65rem}
+.home-poll-tab{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.32rem .75rem;font-size:.8rem;font-family:inherit;cursor:pointer}
+.home-poll-tab:hover{border-color:var(--orange)}
+.home-poll-tab.sel{background:var(--orange);border-color:var(--orange);font-weight:700}
+.home-poll-title{margin:0 0 .6rem;text-align:center;font-family:var(--font-display);font-size:1.02rem;font-weight:600;letter-spacing:.02em}
+.home-poll-form{display:flex;gap:.5rem}
+.home-poll-form select{flex:1;min-width:0;font:inherit;font-size:.9rem;padding:.5rem .6rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#fff;color:#10005A}
+.home-poll-vote{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:.5rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+.home-poll-vote:disabled{opacity:.45;cursor:default}
+.home-poll-results{display:grid;gap:.45rem}
+.home-poll-row{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;align-items:baseline;font-size:.86rem}
+.home-poll-row .hp-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-poll-row.sel .hp-name{color:var(--orange);font-weight:700}
+.home-poll-row .hp-pct{color:var(--orange);font-weight:700;font-variant-numeric:tabular-nums}
+.home-poll-row .hp-bar{grid-column:1/-1;height:7px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.home-poll-row .hp-bar i{display:block;height:100%;background:var(--orange)}
+@media (max-width:480px){.home-polls{padding:.65rem .7rem .75rem}.home-poll-tab{padding:.3rem .55rem;font-size:.76rem}}
