@@ -175,6 +175,7 @@
     "Clasificación": "Placement games",
     "Final": "Final",
     "Pendiente": "To be played",
+    "¿Quién crees que ganará?": "Who do you think will win?",
     "No hay partidos con ese filtro.": "No games match that filter.",
     "3º-4º": "3rd–4th place", "3º-4º FEM": "3rd–4th place · Girls",
     "5º-6º": "5th–6th place", "5º-6º FEM": "5th–6th place · Girls",

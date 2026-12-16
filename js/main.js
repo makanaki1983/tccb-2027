@@ -482,6 +482,88 @@
       return node;
     }
 
+
+    function pollBlock(match) {
+      var idx = matches.indexOf(match);
+      var wrap = document.createElement("div");
+      wrap.className = "poll";
+      var q = document.createElement("p");
+      q.className = "poll-q";
+      q.textContent = "¿Quién crees que ganará?";
+      wrap.appendChild(q);
+      var btns = document.createElement("div");
+      btns.className = "poll-btns";
+      var bar = document.createElement("div");
+      bar.className = "poll-bar";
+      bar.style.display = "none";
+      var fill = document.createElement("i");
+      bar.appendChild(fill);
+      var pct = document.createElement("div");
+      pct.className = "poll-pct";
+      pct.style.display = "none";
+      var pctA = document.createElement("span");
+      var pctB = document.createElement("span");
+      pct.appendChild(pctA);
+      pct.appendChild(pctB);
+      var voted = null;
+      try { voted = localStorage.getItem("tccb-poll-" + idx); } catch (e) {}
+      var buttons = {};
+      function count(key) {
+        return fetch("https://abacus.jasoncameron.dev/get/tccb2027-poll/" + key)
+          .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+          .then(function (d) { return d.value || 0; })
+          .catch(function () { return 0; });
+      }
+      function show(a, b) {
+        var total = a + b;
+        var pa = total ? Math.round(a / total * 100) : (voted === "a" ? 100 : 0);
+        fill.style.width = pa + "%";
+        pctA.textContent = pa + " %";
+        pctB.textContent = (100 - pa) + " %";
+        bar.style.display = "block";
+        pct.style.display = "flex";
+      }
+      function mark() {
+        ["a", "b"].forEach(function (sideKey) {
+          buttons[sideKey].disabled = !!voted;
+          buttons[sideKey].className = "poll-btn" + (voted === sideKey ? " sel" : "");
+        });
+      }
+      ["a", "b"].forEach(function (sideKey) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "poll-btn";
+        btn.textContent = sideKey === "a" ? match.local : match.visitante;
+        btn.addEventListener("click", function () {
+          if (voted) return;
+          voted = sideKey;
+          try { localStorage.setItem("tccb-poll-" + idx, sideKey); } catch (e) {}
+          mark();
+          var other = sideKey === "a" ? "b" : "a";
+          Promise.all([
+            fetch("https://abacus.jasoncameron.dev/hit/tccb2027-poll/p" + idx + "-" + sideKey)
+              .then(function (r) { return r.ok ? r.json() : { value: 1 }; })
+              .then(function (d) { return d.value || 1; })
+              .catch(function () { return 1; }),
+            count("p" + idx + "-" + other)
+          ]).then(function (vals) {
+            if (sideKey === "a") show(vals[0], vals[1]); else show(vals[1], vals[0]);
+          });
+        });
+        buttons[sideKey] = btn;
+        btns.appendChild(btn);
+      });
+      wrap.appendChild(btns);
+      wrap.appendChild(bar);
+      wrap.appendChild(pct);
+      mark();
+      if (voted) {
+        Promise.all([count("p" + idx + "-a"), count("p" + idx + "-b")])
+          .then(function (vals) { show(vals[0], vals[1]); });
+      }
+      return wrap;
+    }
+
     function matchCard(match) {
       var card = document.createElement("article");
       var fase = match.fase || "grupos";
@@ -515,6 +597,9 @@
         score.className = "match-score";
         score.textContent = "Pendiente";
         card.appendChild(score);
+      }
+      if (!match.etiqueta && match.local && match.visitante) {
+        card.appendChild(pollBlock(match));
       }
       return card;
     }
