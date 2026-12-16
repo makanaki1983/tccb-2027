@@ -843,14 +843,15 @@
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44);
     }
-    /* Afición: todos los equipos; los nombres repetidos en ambas
-       categorías se distinguen con sufijo masc./fem. */
+    /* Afición: un club por opción; si tiene equipo en ambas
+       categorías se agrupa en una sola, sin sufijo masc./fem. */
     var aficion = [];
-    masc.forEach(function (n) {
-      aficion.push({ label: fem.indexOf(n) >= 0 ? n + " (masc.)" : n, slug: pollSlug(n) + (fem.indexOf(n) >= 0 ? "-masc" : "") });
-    });
-    fem.forEach(function (n) {
-      aficion.push({ label: masc.indexOf(n) >= 0 ? n + " (fem.)" : n, slug: pollSlug(n) + (masc.indexOf(n) >= 0 ? "-fem" : "") });
+    var aficionVistos = {};
+    masc.concat(fem).forEach(function (n) {
+      var slug = pollSlug(n);
+      if (aficionVistos[slug]) return;
+      aficionVistos[slug] = true;
+      aficion.push({ label: n, slug: slug });
     });
     var polls = [
       { id: "aficion", tab: "Afición", title: "¿Cuál es la mejor afición del Torneo?", prefix: "home-aficion-", options: aficion },
@@ -866,6 +867,8 @@
     polls.forEach(function (poll, pi) {
       var voted = null;
       try { voted = localStorage.getItem("tccb-home-poll-" + poll.id); } catch (e) {}
+      /* Votos antiguos de afición con sufijo -masc/-fem: ahora el club va agrupado. */
+      if (poll.id === "aficion" && voted) voted = voted.replace(/-(masc|fem)$/, "");
       var loaded = false;
 
       var tab = document.createElement("button");
