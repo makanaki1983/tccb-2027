@@ -139,6 +139,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-virgen-del-carmen-femenino.svg",
       escudo: "assets/equipos/escudo-virgen-del-carmen-femenino.svg",
       jugadores: []
+    },
+    {
+      nombre: "Ciudad de Córdoba",
+      foto: "assets/equipos/foto-ciudad-de-cordoba.jpg",
+      escudo: "assets/equipos/escudo-ciudad-de-cordoba.png",
+      jugadores: []
     }
   ]
 };
