@@ -62,6 +62,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-unicaja-masculino.svg",
       escudo: "assets/equipos/escudo-unicaja.png",
       jugadores: []
+    },
+    {
+      nombre: "Ciudad de Córdoba",
+      foto: "assets/equipos/foto-ciudad-de-cordoba-masculino.svg",
+      escudo: "assets/equipos/escudo-ciudad-de-cordoba-masculino.svg",
+      jugadores: []
     }
   ],
   femenina: [
@@ -138,12 +144,6 @@ window.TCCB_EQUIPOS = {
       nombre: "Colegio Virgen del Carmen",
       foto: "assets/equipos/foto-virgen-del-carmen-femenino.svg",
       escudo: "assets/equipos/escudo-virgen-del-carmen-femenino.svg",
-      jugadores: []
-    },
-    {
-      nombre: "Ciudad de Córdoba",
-      foto: "assets/equipos/foto-ciudad-de-cordoba.jpg",
-      escudo: "assets/equipos/escudo-ciudad-de-cordoba.png",
       jugadores: []
     }
   ]

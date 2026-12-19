@@ -280,13 +280,13 @@
     "Dos Hermanas": "assets/equipos/escudo-dos-hermanas.png",
     "La Salle": "assets/equipos/escudo-la-salle.png",
     "Vircell": "assets/equipos/escudo-vircell.png",
+    "Ciudad de Córdoba": "assets/equipos/escudo-ciudad-de-cordoba-masculino.svg",
     "FC Barcelona": "assets/palmares/fc-barcelona.png"
   };
   var TEAM_INITIALS = {
     "CB 7 Palmas": "7P",
     "Puerto Real": "PR",
     "Virgen del Carmen": "VC",
-    "Ciudad de Córdoba": "CC",
     "Gran Canaria": "GC",
     "Fenerbache": "F",
     "Zalguiris": "Z",
