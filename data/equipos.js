@@ -92,7 +92,7 @@ window.TCCB_EQUIPOS = {
     },
     {
       nombre: "Club Baloncesto El Palo",
-      foto: "assets/equipos/foto-el-palo.jpg",
+      foto: "assets/equipos/foto-el-palo-femenino-2.svg",
       escudo: "assets/equipos/org-cb-el-palo.png",
       jugadores: []
     },
