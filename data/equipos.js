@@ -68,6 +68,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-ciudad-de-cordoba-masculino.svg",
       escudo: "assets/equipos/escudo-ciudad-de-cordoba-masculino.svg",
       jugadores: []
+    },
+    {
+      nombre: "CB Ciudad de Dos Hermanas",
+      foto: "assets/equipos/foto-ciudad-de-dos-hermanas-masculino.svg",
+      escudo: "assets/equipos/escudo-dos-hermanas.png",
+      jugadores: []
     }
   ],
   femenina: [

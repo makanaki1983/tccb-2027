@@ -278,6 +278,7 @@
     "Real Madrid": "assets/palmares/real-madrid.png",
     "Cordobasket": "assets/equipos/escudo-cordobasket.png",
     "Dos Hermanas": "assets/equipos/escudo-dos-hermanas.png",
+    "CB Ciudad de Dos Hermanas": "assets/equipos/escudo-dos-hermanas.png",
     "La Salle": "assets/equipos/escudo-la-salle.png",
     "Vircell": "assets/equipos/escudo-vircell.png",
     "Ciudad de Córdoba": "assets/equipos/escudo-ciudad-de-cordoba-masculino.svg",
