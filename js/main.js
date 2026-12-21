@@ -281,6 +281,8 @@
     "CB Ciudad de Dos Hermanas": "assets/equipos/escudo-dos-hermanas.png",
     "La Salle": "assets/equipos/escudo-la-salle.png",
     "Vircell": "assets/equipos/escudo-vircell.png",
+    "Manzano FCBG": "assets/equipos/escudo-vircell.png",
+    "FCBG": "assets/equipos/escudo-vircell.png",
     "Ciudad de Córdoba": "assets/equipos/escudo-ciudad-de-cordoba-masculino.svg",
     "FC Barcelona": "assets/palmares/fc-barcelona.png"
   };
@@ -850,9 +852,16 @@
     var aficionVistos = {};
     masc.concat(fem).forEach(function (n) {
       var slug = pollSlug(n);
+      var label = n;
+      /* Manzano FCBG (masc.) y Vircell FCBG (fem.) son el mismo club:
+         una sola opción FCBG, conservando la clave de votos existente. */
+      if (slug === "manzano-fcbg" || slug === "vircell-fcbg") {
+        slug = "vircell-fcbg";
+        label = "FCBG";
+      }
       if (aficionVistos[slug]) return;
       aficionVistos[slug] = true;
-      aficion.push({ label: n, slug: slug });
+      aficion.push({ label: label, slug: slug });
     });
     var polls = [
       { id: "aficion", tab: "Afición", title: "¿Cuál es la mejor afición del Torneo?", prefix: "home-aficion-", options: aficion },

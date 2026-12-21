@@ -74,6 +74,12 @@ window.TCCB_EQUIPOS = {
       foto: "assets/equipos/foto-ciudad-de-dos-hermanas-masculino.svg",
       escudo: "assets/equipos/escudo-dos-hermanas.png",
       jugadores: []
+    },
+    {
+      nombre: "Manzano FCBG",
+      foto: "assets/equipos/foto-manzano-fcbg-masculino.svg",
+      escudo: "assets/equipos/escudo-vircell.png",
+      jugadores: []
     }
   ],
   femenina: [
